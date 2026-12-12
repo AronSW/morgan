@@ -42,7 +42,7 @@
       }));
     } else if (v.fil) {
       var video = el("video", { controls: "", preload: "metadata", playsinline: "" });
-      video.appendChild(el("source", { src: "video/" + v.fil }));
+      video.appendChild(el("source", { src: v.fil }));
       fig.appendChild(video);
     } else {
       return null;
@@ -73,9 +73,9 @@
       k.bilder.forEach(function (b) {
         var indeks = alleBilder.length;
         var tekst = b.tekst || (k.tittel || "Konsertbilde");
-        alleBilder.push({ src: "bilder/" + b.fil, tekst: b.tekst || "", alt: tekst });
+        alleBilder.push({ src: b.src, tekst: b.tekst || "", alt: tekst });
         var knapp = el("button", { type: "button", "aria-label": "Vis bilde: " + tekst });
-        knapp.appendChild(el("img", { src: "bilder/" + b.fil, alt: tekst, loading: "lazy" }));
+        knapp.appendChild(el("img", { src: b.liten || b.src, alt: tekst, loading: "lazy" }));
         knapp.addEventListener("click", function () { vis(indeks); });
         bd.appendChild(knapp);
       });

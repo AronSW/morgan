@@ -1,4 +1,5 @@
-# Deploys site/ to GitHub Pages. Add site/CNAME to serve it on a custom domain.
+# Deploys site/ to GitHub Pages, with the concert gallery built from konserter/.
+# Add site/CNAME to serve it on a custom domain.
 name: Website - deploy to GitHub Pages
 
 on:
@@ -6,6 +7,8 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "konserter/**"
+      - "scripts/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -26,9 +29,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Build concert gallery from konserter/
+        run: |
+          pip install --quiet pillow pillow-heif
+          cp -r site _site
+          python scripts/bygg_galleri.py konserter _site/konserter
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v5

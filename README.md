@@ -1,19 +1,25 @@
 # morgan
 
-Website for https://morgan.werkland.no, published from `site/` to GitHub Pages by `.github/workflows/pages.yml` on pushes to `main`.
-Plain static HTML, no build step: to move it to another web server, copy the contents of `site/`.
+Website for https://morgan.werkland.no, built from `site/` and `konserter/` and published to GitHub Pages by `.github/workflows/pages.yml` on pushes to `main`.
+The published result is plain static files: to move it to another web server, build `_site/` (see below) and copy its contents.
 
 ## One-time setup
 1. **Settings → Pages → Build and deployment → Source:** GitHub Actions.
 2. **Settings → Pages → Custom domain:** `morgan.werkland.no`, then tick **Enforce HTTPS** once the certificate is issued.
 3. DNS at the registrar for werkland.no: CNAME `morgan` → `aronsw.github.io`.
 
-## Konsertgalleri (`site/konserter/`)
-The page https://morgan.werkland.no/konserter/ shows pictures and videos per concert. Everything it shows is listed in `site/konserter/media.js`; the page reads that list, so no HTML needs editing.
+## Konsertgalleri
+https://morgan.werkland.no/konserter/ is built from the `konserter/` folder: one subfolder per concert (`YYYY-MM-DD Title`) with pictures, short video files, an optional `videoer.txt` (YouTube/Vimeo links) and `info.txt` (description).
+How-to in Norwegian for Morgan: [konserter/README.md](konserter/README.md).
 
-To add a concert:
-1. Put the pictures in `site/konserter/bilder/` (JPG, scaled down to about 2000 px, a few MB each at most).
-2. Upload videos to YouTube (can be *Unlisted*) or Vimeo and note the video ID. Only short clips belong in `site/konserter/video/`: GitHub rejects files over 100 MB and the whole repo should stay well under 1 GB.
-3. Copy the commented example in `media.js`, fill in title, date, place, pictures and videos, and commit to `main`. The site redeploys in about a minute.
+On deploy, `scripts/bygg_galleri.py` resizes the pictures (2000 px plus 600 px thumbnails, EXIF rotation, HEIC to JPEG) and writes `konserter/media.js` into the published copy, `_site/`. The published result is still plain static files.
 
-All of this can be done in the GitHub web UI (*Add file → Upload files* for the pictures, the pencil icon for `media.js`).
+Preview locally with the gallery:
+```
+pip install pillow pillow-heif
+rm -rf _site && cp -r site _site && python3 scripts/bygg_galleri.py konserter _site/konserter
+python3 -m http.server -d _site 8000
+```
+
+Morgan needs a GitHub account with write access to this repo (Settings → Collaborators → Add people).
+Limits: the GitHub web upload takes files up to 25 MB, git rejects files over 100 MB, and the repo should stay well under 1 GB, so concert videos belong on YouTube or Vimeo.
