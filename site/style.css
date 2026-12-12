@@ -1,0 +1,44 @@
+:root {
+  --bg: #111;
+  --fg: #f2f2f2;
+  --muted: #a8a8a8;
+  --card: #1c1c1c;
+  --accent: #e8b04b;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: system-ui, sans-serif; line-height: 1.5; }
+a { color: var(--accent); }
+header, main, footer { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+header h1 { margin: 0; font-size: 1.6rem; }
+nav a { margin-left: 1rem; text-decoration: none; }
+nav a[aria-current="page"] { text-decoration: underline; }
+footer { color: var(--muted); font-size: .9rem; }
+
+.intro { color: var(--muted); }
+.tom { color: var(--muted); font-style: italic; }
+
+.konsert { margin: 2.5rem 0; }
+.konsert h2 { margin: 0; font-size: 1.4rem; }
+.konsert .meta { margin: .1rem 0 .4rem; color: var(--muted); }
+.konsert .beskrivelse { margin: 0 0 1rem; }
+
+.videoer { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.videoer figure { margin: 0; background: var(--card); border-radius: 8px; overflow: hidden; }
+.videoer iframe, .videoer video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+.videoer figcaption { padding: .4rem .7rem; font-size: .9rem; color: var(--muted); }
+
+.bilder { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: .5rem; }
+.bilder button { padding: 0; border: 0; background: var(--card); cursor: zoom-in; border-radius: 6px; overflow: hidden; }
+.bilder img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .2s; }
+.bilder button:hover img, .bilder button:focus-visible img { transform: scale(1.04); }
+
+dialog.lysboks { max-width: 95vw; max-height: 95vh; padding: 0; border: 0; background: transparent; color: var(--fg); }
+dialog.lysboks::backdrop { background: rgba(0, 0, 0, .9); }
+.lysboks img { display: block; max-width: 95vw; max-height: 85vh; margin: 0 auto; }
+.lysboks p { text-align: center; margin: .5rem 0 0; }
+.lysboks .knapp { position: fixed; top: 50%; transform: translateY(-50%); font-size: 2.5rem; background: none; border: 0; color: #fff; cursor: pointer; padding: 1rem; }
+.lysboks .forrige { left: 0; }
+.lysboks .neste { right: 0; }
+.lysboks .lukk { position: fixed; top: .5rem; right: .5rem; font-size: 2rem; background: none; border: 0; color: #fff; cursor: pointer; }
