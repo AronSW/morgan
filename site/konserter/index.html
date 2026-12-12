@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Konserter – Morgan</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topp">
+    <a class="navn" href="../">Morgan</a>
+    <nav><a href="../biografi/">Biografi</a><a href="../lytt-og-se/">Lytt og se</a><a href="../konserter/" aria-current="page">Konserter</a><a href="../presse/">Presse</a><a href="../undervisning/">Undervisning</a><a href="../kontakt/">Kontakt</a></nav>
+  </header>
+  <main>
+    <h1>Konserter</h1>
+
+    <section>
+      <h2>Kommende konserter</h2>
+      <ul class="liste">
+        <li><span class="dato">Lorem 2027</span> <span>Lorem ipsum dolor sit amet, consectetur </span> <a class="knapp" href="#">Lorem</a></li>
+        <li><span class="dato">Lorem 2027</span> <span>Lorem ipsum dolor sit amet, consectetur </span> <a class="knapp" href="#">Lorem</a></li>
+        <li><span class="dato">Lorem 2027</span> <span>Lorem ipsum dolor sit amet, consectetur </span> <a class="knapp" href="#">Lorem</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Tidligere konserter</h2>
+      <div id="konserter"><p class="tom">Laster …</p></div>
+    </section>
+  </main>
+  <footer>
+    <p>© Morgan</p>
+  </footer>
+  <dialog class="lysboks" id="lysboks" aria-label="Bildevisning">
+    <button class="lukk" type="button" aria-label="Lukk">×</button>
+    <button class="knapp forrige" type="button" aria-label="Forrige bilde">‹</button>
+    <img alt="">
+    <p></p>
+    <button class="knapp neste" type="button" aria-label="Neste bilde">›</button>
+  </dialog>
+
+  <noscript><p>Galleriet trenger JavaScript for å vises.</p></noscript>
+  <!-- media.js lages automatisk fra mappen konserter/ når siden publiseres. Se README.md. -->
+  <script src="media.js"></script>
+  <script src="galleri.js"></script>
+</body>
+</html>
