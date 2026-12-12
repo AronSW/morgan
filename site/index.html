@@ -3,19 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dette kan være nettsiden din!</title>
-  <style>
-    html, body { height: 100%; margin: 0; }
-    body { display: flex; align-items: center; justify-content: center;
-           font-family: system-ui, sans-serif; font-size: 2rem; text-align: center; padding: 1rem; box-sizing: border-box; }
-    .lenke { font-size: 1.2rem; }
-    .lenke a { color: inherit; }
-  </style>
+  <title>Morgan</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="topp">
+    <a class="navn" href="./">Morgan</a>
+    <nav><a href="biografi/">Biografi</a><a href="lytt-og-se/">Lytt og se</a><a href="konserter/">Konserter</a><a href="presse/">Presse</a><a href="undervisning/">Undervisning</a><a href="kontakt/">Kontakt</a></nav>
+  </header>
   <main>
-    <p>Dette kan være nettsiden din!</p>
-    <p class="lenke"><a href="konserter/">Se bilder og video fra konserter →</a></p>
+    <section class="hero">
+      <div class="plassholder hero" role="img" aria-label="Portrettfoto"></div>
+      <div class="hero-tekst">
+        <h1>Morgan</h1>
+        <p class="ingress">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Utvalgt opptak</h2>
+      <div class="plassholder video" role="img" aria-label="Video eller lydspor"></div>
+    </section>
+
+    <section>
+      <h2>Neste konserter</h2>
+      <ul class="liste">
+        <li><span class="dato">Lorem 2027</span> <span>Lorem ipsum dolor sit amet, consectetur </span> <a class="knapp" href="konserter/">Lorem</a></li>
+        <li><span class="dato">Lorem 2027</span> <span>Lorem ipsum dolor sit amet, consectetur </span> <a class="knapp" href="konserter/">Lorem</a></li>
+      </ul>
+    </section>
   </main>
+  <footer>
+    <p>© Morgan</p>
+  </footer>
 </body>
 </html>

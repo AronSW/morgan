@@ -3,20 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Konserter – bilder og video</title>
+  <title>Konserter – Morgan</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-  <header>
-    <h1>Konserter</h1>
-    <nav><a href="../">Forside</a><a href="./" aria-current="page">Konserter</a></nav>
+  <header class="topp">
+    <a class="navn" href="../">Morgan</a>
+    <nav><a href="../biografi/">Biografi</a><a href="../lytt-og-se/">Lytt og se</a><a href="../konserter/" aria-current="page">Konserter</a><a href="../presse/">Presse</a><a href="../undervisning/">Undervisning</a><a href="../kontakt/">Kontakt</a></nav>
   </header>
   <main>
-    <p class="intro">Bilder og video fra konserter. Klikk på et bilde for å se det i full størrelse.</p>
-    <div id="konserter"><p class="tom">Laster …</p></div>
-  </main>
-  <footer></footer>
+    <h1>Konserter</h1>
 
+    <section>
+      <h2>Kommende konserter</h2>
+      <ul class="liste">
+        <li><span class="dato">Lorem 2027</span> <span>Lorem ipsum dolor sit amet, consectetur </span> <a class="knapp" href="#">Lorem</a></li>
+        <li><span class="dato">Lorem 2027</span> <span>Lorem ipsum dolor sit amet, consectetur </span> <a class="knapp" href="#">Lorem</a></li>
+        <li><span class="dato">Lorem 2027</span> <span>Lorem ipsum dolor sit amet, consectetur </span> <a class="knapp" href="#">Lorem</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Tidligere konserter</h2>
+      <div id="konserter"><p class="tom">Laster …</p></div>
+    </section>
+  </main>
+  <footer>
+    <p>© Morgan</p>
+  </footer>
   <dialog class="lysboks" id="lysboks" aria-label="Bildevisning">
     <button class="lukk" type="button" aria-label="Lukk">×</button>
     <button class="knapp forrige" type="button" aria-label="Forrige bilde">‹</button>

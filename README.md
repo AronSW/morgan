@@ -3,6 +3,10 @@
 Website for https://morgan.werkland.no, built from `site/` and `konserter/` and published to GitHub Pages by `.github/workflows/pages.yml` on pushes to `main`.
 The published result is plain static files: to move it to another web server, build `_site/` (see below) and copy its contents.
 
+## Pages
+`site/` holds one folder per page, sharing `style.css` and the same menu: forside (`index.html`), `biografi/`, `lytt-og-se/`, `konserter/` (upcoming concerts + the gallery below), `presse/`, `undervisning/`, `kontakt/`.
+The text is lorem ipsum and the grey boxes (`.plassholder`) mark where photos and videos go, until Morgan's real content arrives.
+
 ## One-time setup
 1. **Settings → Pages → Build and deployment → Source:** GitHub Actions.
 2. **Settings → Pages → Custom domain:** `morgan.werkland.no`, then tick **Enforce HTTPS** once the certificate is issued.

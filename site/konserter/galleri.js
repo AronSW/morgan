@@ -56,7 +56,7 @@
 
   konserter.forEach(function (k) {
     var sek = el("section", { class: "konsert" });
-    sek.appendChild(el("h2", {}, k.tittel || "Konsert"));
+    sek.appendChild(el("h3", {}, k.tittel || "Konsert"));
     var meta = [k.dato && formatDato(k.dato), k.sted].filter(Boolean).join(" · ");
     if (meta) sek.appendChild(el("p", { class: "meta" }, meta));
     if (k.beskrivelse) sek.appendChild(el("p", { class: "beskrivelse" }, k.beskrivelse));
